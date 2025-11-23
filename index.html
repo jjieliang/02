@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育部因材網 - 數位學習互動指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .node { transition: all 0.3s; }
+        .node:hover { transform: scale(1.1); cursor: pointer; }
+        .hidden-content { display: none; }
+        .active-tab { border-bottom: 4px solid #10b981; color: #065f46; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between">
+                <div class="flex space-x-4">
+                    <div class="flex items-center py-4 px-2">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-2">因</div>
+                        <span class="font-bold text-xl text-gray-700">因材網互動指南</span>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-1">
+                        <button onclick="switchTab('home')" class="py-4 px-3 text-gray-700 hover:text-green-500 transition active-tab" id="btn-home">首頁概覽</button>
+                        <button onclick="switchTab('structure')" class="py-4 px-3 text-gray-700 hover:text-green-500 transition" id="btn-structure">知識結構星空圖</button>
+                        <button onclick="switchTab('ai')" class="py-4 px-3 text-gray-700 hover:text-green-500 transition" id="btn-ai">AI 學習夥伴 e度</button>
+                        <button onclick="switchTab('diagnosis')" class="py-4 px-3 text-gray-700 hover:text-green-500 transition" id="btn-diagnosis">智慧診斷</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-4 py-8">
+
+        <div id="home" class="content-section">
+            <div class="bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl p-10 text-white mb-8 shadow-lg">
+                <h1 class="text-4xl font-bold mb-4">適性教學與因材網</h1>
+                <p class="text-xl mb-6">Adaptive Learning: 為每一位學生量身打造的學習路徑</p>
+                <div class="bg-white/20 p-4 rounded-lg backdrop-blur-sm">
+                    <p class="font-medium">核心精神：透過演算法與 AI，根據學生需求提供適合的學習內容、路徑與步調。</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-green-600 mb-4">四學模式</h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm mr-2">1</span> <strong>學生自學：</strong>觀看影片、練習題，發現難點。</li>
+                        <li class="flex items-start"><span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm mr-2">2</span> <strong>組內共學：</strong>小組討論，達成共識。</li>
+                        <li class="flex items-start"><span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm mr-2">3</span> <strong>組間互學：</strong>小組發表，互動釋疑。</li>
+                        <li class="flex items-start"><span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm mr-2">4</span> <strong>教師導學：</strong>針對難點進行總結與反思。</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-4">成效數據 (113年)</h2>
+                    <p class="mb-4 text-gray-600">使用因材網時數越高，學習扶助測驗通過率越高。</p>
+                    <div class="relative h-48 w-full bg-gray-50 rounded flex items-end justify-around p-4">
+                        <div class="w-1/4 bg-gray-300 rounded-t text-center text-xs text-white flex items-end justify-center pb-2 h-[35%]">未使用<br>35%</div>
+                        <div class="w-1/4 bg-blue-400 rounded-t text-center text-xs text-white flex items-end justify-center pb-2 h-[50%]">4小時內<br>50%</div>
+                        <div class="w-1/4 bg-blue-600 rounded-t text-center text-xs text-white flex items-end justify-center pb-2 h-[65%]">4小時+<br>65%</div>
+                    </div>
+                    <p class="text-xs text-center text-gray-400 mt-2">* 示意數據，基於簡報中英語文科趨勢</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="structure" class="content-section hidden-content">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">知識結構星空圖 (互動體驗)</h2>
+            <p class="mb-4 text-gray-600">點擊下方的節點 (圓圈)，體驗因材網如何呈現知識的前後關聯。</p>
+            
+            <div class="bg-gray-800 rounded-2xl p-8 relative overflow-hidden h-96 flex items-center justify-center shadow-inner">
+                <svg class="absolute top-0 left-0 w-full h-full pointer-events-none">
+                    <line x1="20%" y1="80%" x2="50%" y2="50%" stroke="#4B5563" stroke-width="2" />
+                    <line x1="80%" y1="80%" x2="50%" y2="50%" stroke="#4B5563" stroke-width="2" />
+                    <line x1="50%" y1="50%" x2="50%" y2="20%" stroke="#4B5563" stroke-width="2" />
+                </svg>
+
+                <div onclick="showNodeInfo('待補救', '橘色')" class="node absolute bottom-10 left-1/4 w-12 h-12 bg-orange-500 rounded-full border-4 border-gray-700 shadow-[0_0_15px_rgba(249,115,22,0.6)] flex items-center justify-center text-white font-bold z-10">
+                    下位
+                </div>
+                <div onclick="showNodeInfo('未測驗', '灰白色')" class="node absolute bottom-10 right-1/4 w-12 h-12 bg-gray-200 rounded-full border-4 border-gray-700 flex items-center justify-center text-gray-600 font-bold z-10">
+                    下位
+                </div>
+                <div onclick="showNodeInfo('已精熟', '綠色')" class="node absolute top-1/4 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-green-500 rounded-full border-4 border-gray-700 shadow-[0_0_20px_rgba(34,197,94,0.6)] flex items-center justify-center text-white font-bold z-10">
+                    核心
+                </div>
+                
+                <div id="node-info" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white/90 px-6 py-3 rounded-full shadow-lg text-sm font-bold hidden transition-all">
+                    </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+                <div class="p-4 border rounded-lg"><div class="w-4 h-4 bg-green-500 rounded-full mx-auto mb-2"></div><h3 class="font-bold">綠色：已精熟</h3><p class="text-xs text-gray-500">通過測驗或完成學習</p></div>
+                <div class="p-4 border rounded-lg"><div class="w-4 h-4 bg-orange-500 rounded-full mx-auto mb-2"></div><h3 class="font-bold">橘色：待補救</h3><p class="text-xs text-gray-500">診斷未通過，需加強</p></div>
+                <div class="p-4 border rounded-lg"><div class="w-4 h-4 bg-gray-200 rounded-full mx-auto mb-2"></div><h3 class="font-bold">灰色：未測驗</h3><p class="text-xs text-gray-500">尚未開始學習的節點</p></div>
+            </div>
+        </div>
+
+        <div id="ai" class="content-section hidden-content">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">生成式 AI 學習夥伴：e度</h2>
+                    <p class="mb-4 text-lg text-gray-600">不只是給答案，而是透過蘇格拉底式提問，引導學生思考。</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                            <h3 class="font-bold text-blue-800">通用型學習夥伴</h3>
+                            <p class="text-sm text-blue-600">包含一般模式、自然探究精靈（5E學習環）、寫作精靈。</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+                            <h3 class="font-bold text-purple-800">學科領域學習夥伴</h3>
+                            <p class="text-sm text-purple-600">針對國語、英語、數學、自然領域，結合診斷報告進行個別指導。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 bg-white border rounded-xl shadow-lg overflow-hidden flex flex-col h-[400px]">
+                    <div class="bg-green-500 p-4 text-white font-bold flex items-center">
+                        <span class="mr-2">🤖</span> e度 (模擬對話)
+                    </div>
+                    <div class="flex-1 p-4 overflow-y-auto bg-gray-50 space-y-3" id="chat-box">
+                        <div class="flex justify-start"><div class="bg-white border p-3 rounded-lg rounded-tl-none max-w-[80%] text-sm shadow-sm">嗨！我是e度，你有什麼數學問題想問我嗎？</div></div>
+                        </div>
+                    <div class="p-3 border-t bg-white">
+                        <div class="flex gap-2">
+                            <button onclick="sendChat('直接告訴我答案')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-xs py-2 rounded transition">直接告訴我答案</button>
+                            <button onclick="sendChat('這題我不會算')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-xs py-2 rounded transition">這題我不會算</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="diagnosis" class="content-section hidden-content">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">智慧適性診斷系統</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow hover:shadow-md transition border-t-4 border-yellow-400">
+                    <h3 class="text-xl font-bold mb-2">單元診斷</h3>
+                    <p class="text-gray-600 mb-4">針對特定教學單元進行檢測，確認學生對該範圍的掌握度。</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500">
+                        <li>適用於單元教學後</li>
+                        <li>快速了解班級吸收狀況</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow hover:shadow-md transition border-t-4 border-red-400">
+                    <h3 class="text-xl font-bold mb-2">縱貫診斷 (跨年級)</h3>
+                    <p class="text-gray-600 mb-4">系統自動向下追蹤學習弱點。例如：六年級數學不會，系統追蹤至四年級的基礎概念。</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500">
+                        <li>適用於學習扶助</li>
+                        <li>找出學習斷點</li>
+                        <li>自動規劃補救路徑</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 p-6 rounded-xl">
+                <h3 class="text-lg font-bold text-indigo-800 mb-2">科技化評量流程</h3>
+                <div class="flex flex-col md:flex-row items-center justify-between text-sm">
+                    <div class="bg-white p-3 rounded shadow text-center w-full md:w-1/4">1. 匯入篩選測驗資料</div>
+                    <span class="text-2xl text-indigo-300 transform rotate-90 md:rotate-0">➜</span>
+                    <div class="bg-white p-3 rounded shadow text-center w-full md:w-1/4">2. 系統分析弱點節點</div>
+                    <span class="text-2xl text-indigo-300 transform rotate-90 md:rotate-0">➜</span>
+                    <div class="bg-white p-3 rounded shadow text-center w-full md:w-1/4">3. 派送個別化補救任務</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 mt-12 text-center text-sm">
+        <p>本網頁為數位學習工作坊內容之互動式摘要演示。</p>
+        <p class="mt-2">資料來源：數位學習工作坊(二)_114.05.19.pdf</p>
+    </footer>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden-content'));
+            // Remove active class from buttons
+            document.querySelectorAll('nav button').forEach(el => el.classList.remove('active-tab'));
+            
+            // Show selected
+            document.getElementById(tabId).classList.remove('hidden-content');
+            document.getElementById('btn-' + tabId).classList.add('active-tab');
+        }
+
+        // Star Map Interaction
+        function showNodeInfo(status, color) {
+            const infoBox = document.getElementById('node-info');
+            infoBox.innerHTML = `此節點狀態：<span class="text-${color === '綠色' ? 'green' : (color === '橘色' ? 'orange' : 'gray')}-600">${status}</span>`;
+            infoBox.classList.remove('hidden');
+            
+            // Auto hide after 2 seconds
+            setTimeout(() => {
+                infoBox.classList.add('hidden');
+            }, 2000);
+        }
+
+        // Mock Chat Logic
+        function sendChat(message) {
+            const chatBox = document.getElementById('chat-box');
+            
+            // User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = "flex justify-end";
+            userDiv.innerHTML = `<div class="bg-green-100 border border-green-200 p-3 rounded-lg rounded-tr-none max-w-[80%] text-sm shadow-sm">${message}</div>`;
+            chatBox.appendChild(userDiv);
+
+            // Scroll to bottom
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // AI Response (Simulated)
+            setTimeout(() => {
+                const aiDiv = document.createElement('div');
+                aiDiv.className = "flex justify-start";
+                
+                let reply = "";
+                if (message.includes("直接")) {
+                    reply = "我不能直接給你答案喔！我們可以先看看這個概念的影片，或者你告訴我你是卡在哪個步驟？";
+                } else {
+                    reply = "沒關係，讓我們一步一步來。請問你還記得這個單元之前的基本定義嗎？試著用自己的話說說看。";
+                }
+
+                aiDiv.innerHTML = `<div class="bg-white border p-3 rounded-lg rounded-tl-none max-w-[80%] text-sm shadow-sm">${reply}</div>`;
+                chatBox.appendChild(aiDiv);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
